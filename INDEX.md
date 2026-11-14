@@ -99,7 +99,6 @@ means one-or-more.  "?" means optional.
 | cdr | Cons |
 | clock | - |
 | cons | Any Any |
-| cont?? | Any |
 | current-jiffy | - |
 | display | Any\* |
 | div | Number+ |
@@ -152,7 +151,6 @@ means one-or-more.  "?" means optional.
 | read-to-eof | InPort |
 | reverse | List |
 | set! | Any Any |
-| set!! | Any Any |
 | set-car! | Cons Any |
 | set-cdr! | Cons Any |
 | splice | List |
@@ -175,7 +173,6 @@ means one-or-more.  "?" means optional.
 | system-output-port | - |
 | system-setenv | String String |
 | take | Number Cons |
-| void? | Any |
 | with-input-pipe | Fun() Fun(InPort) |
 | with-output-pipe | Fun() Fun(OutPort) |
 | write | Any |
@@ -186,7 +183,7 @@ means one-or-more.  "?" means optional.
 The following are considered "constructors" of values and are
 duplicating its arguments of non-container types:
 
-* append  // remember last arg may be non-cons
+* append  // on last arg when non-cons
 * cons
 * list
 * nonlist
@@ -204,6 +201,7 @@ platform regression test.
 
 | Name | Args |
 | --- | --- |
+| cont?? | Any |
 | make-prng-state | Number |
 | make-record | Name Any\* |
 | prng-get | Ext:prng-state |
@@ -211,4 +209,6 @@ platform regression test.
 | record-get | Record Number |
 | record-set! | Record Number Any |
 | ref-count | Any |
+| set!! | Any Any |
+| void? | Any |
 

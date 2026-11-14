@@ -9,7 +9,7 @@ when : > 2 : length args
 
 define n : string->number : list-ref args 1
 when : > 3 n
-  exit 0
+  exit
 
 define m : / n 2
 define odd-primes : make-list m #t
