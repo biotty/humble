@@ -46,7 +46,7 @@ taken (when more than one reference held to it).
 What you will observe is that when passing paramenters,
 set! will affect the variable used as argument.  This is
 an effect of the non-duplicating evaluation mentioned.
-In this interpreter, set! is not a special form or macro.
+In this interpreter, set! is not a special form.
 
 The omission of the implicit duplication
 permits benefit of an optimization regarding the memory
@@ -88,14 +88,21 @@ together as the standard comma-at operator:
 (let ((a `(1 2))) (+ @a))  ; => 3
 ```
 
-I also have the user "macro" mechanism back from LISP.
-Please note that the only numeric type is the integer.
+Lastly, instead of full-fledged `syntax-rules`,
+Humble Scheme has unhygienic macros, as of LISP.
+Please also note that the only built-in numeric
+type is the integer, which is the more solid kind
+of numerical tower.
 For an index of all language-macros, macros and
 functions, see the [INDEX](INDEX.md).
 
 # WISP
 
-The wisp frontend will insert square brackets based
+An indentation-based language front-end is provided
+that reduces use of parenthesis.  Please refer to
+"SRFI 119" for the original proposal.
+
+The WISP frontend will insert square brackets based
 on indentation only, starting at lines beginning
 with anything but any parens/quote.
 Independently of this it will enclose in parens
@@ -118,6 +125,7 @@ case 1
   . (1 2) (foo)
   . (3) (bar)
 ```
+and the original WISP proposal does not give this.
 
 # Compiling the Interpreter
 
