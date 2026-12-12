@@ -3148,7 +3148,7 @@ class FunOps:
     def guts(self):
         return self.dot, self.captured, self.le, self.block
 
-    def tco(self, args):
+    def fun_call_ops(self, args):
         dot, captured, le, block = self.guts()
         v = None
         done = False
@@ -3164,7 +3164,7 @@ class FunOps:
                     args = a[1:]
                     if not FunOps.is_last_(w, block):
                         debug("rec-apply", a)
-                        v = f[1].tco(args)
+                        v = f[1].fun_call_ops(args)
                     else:
                         debug("iter-apply", a)
                         dot, captured, le, block = f[1].guts()
@@ -3186,7 +3186,7 @@ def fun_call(a):
         f = b[0]
         args = b[1:]
     assert f[0] == VAR_FUN_OPS
-    return f[1].tco(args)
+    return f[1].fun_call_ops(args)
 
 def make_fun(up, x, lambda_op):
     local_env = x[0]
@@ -3310,7 +3310,7 @@ def run(x, env):
         return y
     a = y[1]
     f = a[0]
-    return f[1].tco(a[1:])
+    return f[1].fun_call_ops(a[1:])
 
 ##
 # init

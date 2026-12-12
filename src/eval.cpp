@@ -30,9 +30,9 @@ struct FunOps {
 */
 };
 
-EnvEntry tco(FunOps f, span<EnvEntry> args)
+EnvEntry fun_call_ops(FunOps f, span<EnvEntry> args)
 {
-    // cout << "tco\n";
+    // cout << "fun_call_ops\n";
     EnvEntry v;
     // ^ alt: = make_shared<Var>(VarVoid{}); to avoid nullptr
     bool done = false;
@@ -51,7 +51,7 @@ EnvEntry tco(FunOps f, span<EnvEntry> args)
 #ifdef DEBUG
                     cout << "rec-apply\n";
 #endif
-                    v = tco(*z.f, args);
+                    v = fun_call_ops(*z.f, args);
                 } else {
 #ifdef DEBUG
                     cout << "iter-apply\n";
@@ -83,7 +83,7 @@ EnvEntry fun_call(vector<EnvEntry> v)
         args = span<EnvEntry>(b.begin() + 1, b.end());
         z = b.at(0);
     }
-    return tco(*get<VarFunOps>(*z).f, args);
+    return fun_call_ops(*get<VarFunOps>(*z).f, args);
 }
 
 VarFunOps make_fun(Env & up, span<Lex> x, int op_code)
@@ -263,7 +263,7 @@ EnvEntry run(Lex & x, Env & env, LexEnv * le)
     // cout << "apply " << &get<VarFunOps>(*a.at(0)).f->block[0] << endl;
     // cout << "variant " << get<VarFunOps>(*a.at(0)).f->block[0].index() << endl;
     // cout << "expr " << get<VarFunOps>(*a.at(0)).f->block[0] << endl;
-    return tco(*get<VarFunOps>(*a.at(0)).f, args);
+    return fun_call_ops(*get<VarFunOps>(*a.at(0)).f, args);
 }
 
 } // ns
