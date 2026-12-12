@@ -10,8 +10,8 @@
 ; alternative parens, unicode, and the many r7rs forms.
 ; demo of io: the high-score is recorded in a file.
 
-(ref (inc! v) (set! v (+ v 1)))
-(ref (dec! v) (set! v (- v 1)))
+(define (inc! v) (set! v (+ v 1)))
+(define (dec! v) (set! v (- v 1)))
 ; demonstrates that we pass by reference
 
 (ref random (make-prng (clock)))

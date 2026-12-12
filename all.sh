@@ -30,5 +30,6 @@ echo
 echo "You're invited to play the snake game with the following command"
 echo "Please note that you navigate with the keys [A] [Z] [O] and [P]."
 echo
-echo "HUMBLE_DIR=$HOME/.local/humble $HOME/.local/bin/humble snake.scm"
+echo "HUMBLE_DIR=\$HOME/.local/humble \$HOME/.local/bin/humble snake.scm"
+echo "#  ... or for the python implementation do ./Humble.py snake.scm"
 

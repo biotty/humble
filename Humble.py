@@ -6,19 +6,19 @@
 #
 # Deviations:  (concept)
 #
+# Otherwise a subset of the language specified in r7rs.
 # The environment cannot be mutated from an inner scope,
 # as (set!) traditionally does.  Only (re-)defining
 # a name alters the environment, which can only be done
 # at its own lexical scope.  The term "name" here is to
-# mean a scoped variable-name, and not simply the
-# interned entity (symbol).
+# mean a scoped variable-name, and not the interned symbol.
 # Variable names in the program works as in usual scheme.
 # Now a crucial difference with traditional scheme:
 # Parameter values to a procedure are not copied,
 # but taken "by reference".  I have (alias? a b) to report
 # whether a and b refers to the same object/lvalue.
-# The let(rec)(*) macros, being constructed of lambda,
-# reflects the by-reference passing (in the rare case needed
+# The let(rec)(*) macros, built out of lambda,
+# reflects the by-reference passing (when needed
 # we may duplicate explicitly as mentioned below).
 #
 # To facilitate value-semantics clone (such as use of
@@ -3874,12 +3874,12 @@ if __name__ == "__main__":
     sys.stdout.write("WELCOME TO HUMBLE SCHEME.\n"
             "End line with ';' to run and with ';;' to show expanded code.\n"
             "Enter a lone ;; on a line to toggle verbose debug.\n"
-            "Provide eof indication to exit.\n--\n")
+            "Provide eof indication to exit.\n")
     names, env, macros = init_top(opener)
     buf = []
     while True:
         try:
-            line = input(":")
+            line = input("")
         except EOFError:
             break
         buf.extend([line, "\n"])
