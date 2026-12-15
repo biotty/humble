@@ -278,14 +278,13 @@ struct Define : MacroClone<Define> {
     }
 };
 
+Lex m_if(LexForm && s);
+
 Lex m_begin(LexForm && s)
 {
-    LexForm a{{LexOp{}, LexForm{}}};
-    move(s.v.begin() + 1, s.v.end(), back_inserter(a.v));
-    return m_letx(move(a));
+        s.v[0] = LexOp{OP_SEQ};
+        return s;
 }
-
-Lex m_if(LexForm && s);
 
 struct Do : MacroClone<Do> {
     Lex operator()(LexForm && s) override
@@ -425,14 +424,6 @@ struct Gensym : MacroClone<Gensym> {
             names->intern(oss.str());
         }
         return LexSym{ static_cast<int>(i) };
-    }
-};
-
-struct Seq : MacroClone<Seq> {
-    Lex operator()(LexForm && s) override
-    {
-        s.v[0] = LexOp{OP_SEQ};
-        return s;
     }
 };
 
@@ -831,7 +822,6 @@ void init_macros(Macros & m, Names & names, SrcOpener & opener, vector<LexEnv *>
     with_name(names, m, "case", make_unique<Case>());
     with_name(names, m, "export", make_unique<Export>());
     with_name(names, m, "gensym", make_unique<Gensym>(names));
-    with_name(names, m, "seq", make_unique<Seq>());
     with_name(names, m, "scope", make_unique<Scope>(names, local_envs));
 }
 

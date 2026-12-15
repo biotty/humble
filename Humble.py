@@ -59,7 +59,6 @@
 # * ref is as define (allows (recursive) function syntax)
 # * define allows usage of same (previous) name in expression
 # * ref@ -- define with list values (no multi-value)
-# * seq -- lexical block without own scope
 # * scope -- an import with contents, not loading file
 #     -- export certain names from "here-doc"
 # * Record type, backing traditional define-record-type.
@@ -1198,11 +1197,6 @@ def m_do(s):
         m_begin([-99, *s[2][1:]]),
         m_begin([-99, *s[3:]])])])
 
-def m_begin(s):
-    # TBD:  look into optimization and allowance, such as here
-    # length 1: return Void, length 2: just return s[1] itself
-    return m_letx([-99, [], *s[1:]])
-
 # quotation
 
 def quote(v, quasi):
@@ -1367,8 +1361,7 @@ def m_gensym(names):
         return (LEX_SYM, i)
     return gensym
 
-def m_seq(s):
-    # handly to impact scope with macro expr (one)
+def m_begin(s):
     s[0] = OP_SEQ
     return s
 
@@ -3289,6 +3282,7 @@ def xeval_op(x, env):
             env[a] = e[b]
         return [VAR_VOID]
     if x[0] == OP_SEQ:
+        r = [VAR_VOID]
         for y in x[1:]:
             r = run(y, env)
         return r
@@ -3333,7 +3327,6 @@ def init_macros(env_keys, names, opener):
     for a, b in [
             ("ref", m_ref),
             ("define", m_define),
-            ("seq", m_seq),
             ("lambda", m_lambda),
             ("let", m_let),
             ("let*", m_letx),
@@ -3529,7 +3522,7 @@ def inc_macros(names, macros):
        (loop (+ 1 i)
          (cons `(ref ,(list-ref syms i) (list-ref ,ls ,i)) r))
      )))
-  `(seq (ref ,ls ,s) ,@defs)
+  `(begin (ref ,ls ,s) ,@defs)
 )
 (macro define-record-type (name constructor pred . accessors)
   (ref (getter x i)
@@ -3549,7 +3542,7 @@ def inc_macros(names, macros):
           (loop (cdr d) (if e (cons e r) r) (+ i 1))
     ))))
   (ref c-args (cdr constructor))
-  `(seq
+  `(begin
     (ref ,constructor (make-record ',name @`,(list ,@c-args)))
     (ref (,pred v) (record? v ',name))
     ,@getter-defs

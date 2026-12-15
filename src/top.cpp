@@ -63,7 +63,7 @@ void top_included(Names & names, Macros & macros, vector<LexEnv *> & local_envs)
        (loop (+ 1 i)
          (cons `(ref ,(list-ref syms i) (list-ref ,ls ,i)) r))
      )))
-  `(seq (ref ,ls ,s) ,@defs)
+  `(begin (ref ,ls ,s) ,@defs)
 )
 (macro define-record-type (name constructor pred . accessors)
   (ref (getter x i)
@@ -83,7 +83,7 @@ void top_included(Names & names, Macros & macros, vector<LexEnv *> & local_envs)
           (loop (cdr d) (if e (cons e r) r) (+ i 1))
     ))))
   (ref c-args (cdr constructor))
-  `(seq
+  `(begin
     (ref ,constructor (make-record ',name @`,(list ,@c-args)))
     (ref (,pred v) (record? v ',name))
     ,@getter-defs

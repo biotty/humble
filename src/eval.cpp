@@ -235,6 +235,8 @@ EnvEntry xeval_op(LexForm & f, Env & env, LexEnv * le)
             env.set(m.a.at(i), p);
         }
     } else if (op.code == OP_SEQ) {
+        if (f.v.size() == 1)
+            return make_shared<Var>(VarVoid{});
         EnvEntry r;
         for (auto yi = f.v.begin() + 1; yi != f.v.end(); ++yi)
             r = run(*yi, env, le);
